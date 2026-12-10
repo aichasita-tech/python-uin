@@ -1,8 +1,13 @@
 # Fil rouge - scolarite (UIN)
 
-Application en ligne de commande de gestion des inscriptions et des résultats.
+Application en ligne de commande de gestion des inscriptions et des résultats,
+organisée en paquet (étapes 7 et 8).
 
-- `main.py` : version actuelle (étape 6 : notes par module, filières, contrôle des inscriptions)
-- `etapes/etape_1.py` à `etape_6.py` : le fil rouge à la fin de chaque chapitre (1 à 6)
+- `donnees` : types, coefficients, données d'exemple
+- `calculs` : calculs et contrôles, sans saisie ni affichage
+- `affichage` : tout ce qui s'écrit à l'écran
+- `erreurs`, `registre`, `saisie` : exceptions, recherche/enregistrement, saisie contrôlée (étape 8)
+- `main` : le menu
 
-Lancer : `uv run main.py`
+Lancer : `uv run scolarite`
+Vérifier : `uv run ruff check` puis `uv run mypy src`

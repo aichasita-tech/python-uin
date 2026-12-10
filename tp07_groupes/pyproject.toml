@@ -1,0 +1,19 @@
+[project]
+name = "tp07-groupes"
+version = "0.1.0"
+description = "Groupes du projet intégrateur et calendrier des jalons"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+groupes = "tp07_groupes.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]

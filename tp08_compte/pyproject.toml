@@ -1,0 +1,19 @@
+[project]
+name = "tp08-compte"
+version = "0.1.0"
+description = "Compte mobile : dépôts, retraits et transferts avec exceptions"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+compte = "tp08_compte.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
