@@ -1,0 +1,13 @@
+Chiffre d'affaires par article
+--------------------------------
+riz                     9000 FCFA
+sucre                   5100 FCFA
+lait                    4000 FCFA
+huile                   3000 FCFA
+--------------------------------
+TOTAL                  21100 FCFA
+
+Anomalies (3)
+  ligne 6 : quantité illisible : « trois »
+  ligne 9 : ligne incomplète
+  ligne 12 : valeur non positive pour quantité : 0

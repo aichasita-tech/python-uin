@@ -1,5 +1,8 @@
 """Point d'entrée de l'application de scolarité : le menu principal."""
 
+import sys
+from pathlib import Path
+
 from scolarite.affichage import (
     afficher_classement,
     afficher_controle,
@@ -7,35 +10,41 @@ from scolarite.affichage import (
     afficher_filieres,
     afficher_releve,
 )
-from scolarite.donnees import (
-    Fiches,
-    Notes,
-    creer_etudiants_exemple,
-    creer_inscriptions_exemple,
-    creer_notes_exemple,
-)
 from scolarite.erreurs import ScolariteError
-from scolarite.registre import enregistrer_note
+from scolarite.fichiers import charger_registre, enregistrer_notes, exporter_releve
+from scolarite.registre import Registre
 from scolarite.saisie import saisir_reel
 
+DOSSIER_DONNEES = Path("donnees")
+DOSSIER_SORTIES = Path("sorties")
+FICHIER_NOTES = DOSSIER_DONNEES / "notes.csv"
 
-def saisir_et_enregistrer_note(etudiants: Fiches, notes: Notes) -> None:
+
+def saisir_et_enregistrer_note(registre: Registre) -> None:
     """Demande un matricule, un module et une note, puis enregistre la note."""
-    matricule = input("Matricule : ").strip().upper()
-    module = input("Module : ").strip()
+    etudiant = registre.chercher_etudiant(input("Matricule : ").strip().upper())
+    nom_module = input("Module : ").strip()
     note = saisir_reel("Note : ")
-    enregistrer_note(etudiants, notes, matricule, module, note)
-    print(
-        f"Note enregistrée : {note:.2f} en {module} pour {etudiants[matricule]['nom']}."
-    )
+    registre.enregistrer_note(etudiant.matricule, nom_module, note)
+    enregistrer_notes(FICHIER_NOTES, registre)
+    print(f"Note enregistrée : {note:.2f} en {nom_module} pour {etudiant.nom}.")
 
 
 def main() -> None:
-    """Affiche le menu et exécute les choix de l'utilisateur."""
-    etudiants = creer_etudiants_exemple()
-    notes = creer_notes_exemple()
-    inscriptions = creer_inscriptions_exemple(etudiants)
+    """Charge les données, affiche le menu et exécute les choix de l'utilisateur."""
+    try:
+        registre, anomalies = charger_registre(DOSSIER_DONNEES)
+    except FileNotFoundError as erreur:
+        print(f"Fichier de données introuvable : {erreur.filename}")
+        print("Lancez l'application depuis le dossier du projet.")
+        sys.exit(1)
+
     afficher_entete()
+    print(f"{len(registre)} étudiants et {len(registre.modules)} modules chargés.")
+    if anomalies:
+        print(f"{len(anomalies)} ligne(s) ignorée(s) :")
+        for anomalie in anomalies:
+            print(f"  {anomalie}")
 
     while True:
         print()
@@ -44,6 +53,7 @@ def main() -> None:
         print("3. Étudiants par filière")
         print("4. Contrôle des inscriptions")
         print("5. Enregistrer une note")
+        print("6. Exporter un relevé en JSON")
         print("0. Quitter")
 
         try:
@@ -51,20 +61,25 @@ def main() -> None:
             match choix:
                 case "1":
                     matricule = input("Matricule : ").strip().upper()
-                    afficher_releve(matricule, etudiants, notes)
+                    afficher_releve(registre.chercher_etudiant(matricule))
                 case "2":
-                    afficher_classement(etudiants, notes)
+                    afficher_classement(registre)
                 case "3":
-                    afficher_filieres(etudiants)
+                    afficher_filieres(registre)
                 case "4":
-                    afficher_controle(inscriptions, etudiants, notes)
+                    afficher_controle(registre)
                 case "5":
-                    saisir_et_enregistrer_note(etudiants, notes)
+                    saisir_et_enregistrer_note(registre)
+                case "6":
+                    matricule = input("Matricule : ").strip().upper()
+                    etudiant = registre.chercher_etudiant(matricule)
+                    chemin = exporter_releve(DOSSIER_SORTIES, etudiant)
+                    print(f"Relevé écrit dans {chemin}")
                 case "0":
                     print("Fin du programme. Jazakoumoullahou Khayran !")
                     break
                 case _:
-                    print("Choix invalide : tapez un chiffre de 0 à 5.")
+                    print("Choix invalide : tapez un chiffre de 0 à 6.")
         except ScolariteError as erreur:
             print(f"Opération refusée : {erreur}")
         except KeyboardInterrupt:
