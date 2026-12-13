@@ -1,13 +1,10 @@
-# Fil rouge - scolarite (UIN)
+# Fil rouge - scolarite (étape 11 : héritage, énumérations, stockage)
 
-Application en ligne de commande de gestion des inscriptions et des résultats,
-organisée en paquet (étapes 7 et 8).
+Fin de la partie III :
+- `baremes` : énumérations Mention et Decision (remplacent calculs.py)
+- `modeles` : classes de données Module et Bourse, Etudiant et EtudiantBoursier (héritage)
+- `stockage` : classe abstraite Stockage ; `fichiers` : StockageCSV, première réalisation
+- `registre`, `affichage`, `erreurs`, `saisie`, `main`
 
-- `donnees` : types, coefficients, données d'exemple
-- `calculs` : calculs et contrôles, sans saisie ni affichage
-- `affichage` : tout ce qui s'écrit à l'écran
-- `erreurs`, `registre`, `saisie` : exceptions, recherche/enregistrement, saisie contrôlée (étape 8)
-- `main` : le menu
-
-Lancer : `uv run scolarite`
+Lancer (depuis ce dossier) : `uv run scolarite`
 Vérifier : `uv run ruff check` puis `uv run mypy src`
