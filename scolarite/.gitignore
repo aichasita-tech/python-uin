@@ -12,3 +12,11 @@ wheels/
 # Base SQLite locale (régénérable avec scolarite-importer)
 donnees/scolarite.db
 sorties/
+
+# Fichiers produits par le programme (régénérables)
+rapports/
+sorties/
+rapports/
+sauvegardes/
+journaux/
+donnees/scolarite.sql

@@ -5,12 +5,15 @@ description = "Gestion des inscriptions et des résultats de l'UIN"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
     "psycopg[binary]>=3.3.10",
 ]
 
 [project.scripts]
 scolarite = "scolarite.main:main"
 scolarite-importer = "scolarite.importer:main"
+scolarite-nuit = "scolarite.nuit:main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
@@ -19,6 +22,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=2.4.1",
+    "pandas-stubs>=3.1.2.261202",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",

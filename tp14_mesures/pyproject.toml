@@ -1,0 +1,28 @@
+[project]
+name = "tp14-mesures"
+version = "0.1.0"
+description = "Qualité de l'internet mobile à Niamey : analyse pandas et graphiques"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pandas-stubs>=3.1.2.261202",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
